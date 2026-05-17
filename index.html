@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحاسبة الذكية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>الحاسبة الذكية</h1>
+            <p class="subtitle">حاسبة بسيطة وسريعة لجميع عملياتك اليومية</p>
+        </header>
+
+        <main class="calculator">
+            <div class="display">
+                <div class="previous" id="previous"></div>
+                <div class="current" id="current">0</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-clear" data-action="clear">AC</button>
+                <button class="btn btn-op" data-action="delete">⌫</button>
+                <button class="btn btn-op" data-action="percent">%</button>
+                <button class="btn btn-op" data-action="divide">÷</button>
+
+                <button class="btn" data-num="7">7</button>
+                <button class="btn" data-num="8">8</button>
+                <button class="btn" data-num="9">9</button>
+                <button class="btn btn-op" data-action="multiply">×</button>
+
+                <button class="btn" data-num="4">4</button>
+                <button class="btn" data-num="5">5</button>
+                <button class="btn" data-num="6">6</button>
+                <button class="btn btn-op" data-action="subtract">−</button>
+
+                <button class="btn" data-num="1">1</button>
+                <button class="btn" data-num="2">2</button>
+                <button class="btn" data-num="3">3</button>
+                <button class="btn btn-op" data-action="add">+</button>
+
+                <button class="btn btn-zero" data-num="0">0</button>
+                <button class="btn" data-num=".">.</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>صُنعت بواسطة Kiro</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
