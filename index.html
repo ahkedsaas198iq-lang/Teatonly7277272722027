@@ -3,54 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الحاسبة الذكية</title>
+    <title>لوحة التحكم - نظام المحاسبة</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <header class="hero">
-            <h1>الحاسبة الذكية</h1>
-            <p class="subtitle">حاسبة بسيطة وسريعة لجميع عملياتك اليومية</p>
+        <header>
+            <h1>📊 لوحة تحكم الطلبات</h1>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn-refresh">🔄 تحديث</button>
+                <span id="status" class="status">جاري التحميل...</span>
+            </div>
         </header>
 
-        <main class="calculator">
-            <div class="display">
-                <div class="previous" id="previous"></div>
-                <div class="current" id="current">0</div>
+        <!-- بطاقات الإحصائيات -->
+        <section class="stats-grid">
+            <div class="stat-card stat-orders">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <div class="stat-label">طلبات اليوم</div>
+                    <div class="stat-value" id="todayOrders">0</div>
+                </div>
             </div>
 
-            <div class="buttons">
-                <button class="btn btn-clear" data-action="clear">AC</button>
-                <button class="btn btn-op" data-action="delete">⌫</button>
-                <button class="btn btn-op" data-action="percent">%</button>
-                <button class="btn btn-op" data-action="divide">÷</button>
-
-                <button class="btn" data-num="7">7</button>
-                <button class="btn" data-num="8">8</button>
-                <button class="btn" data-num="9">9</button>
-                <button class="btn btn-op" data-action="multiply">×</button>
-
-                <button class="btn" data-num="4">4</button>
-                <button class="btn" data-num="5">5</button>
-                <button class="btn" data-num="6">6</button>
-                <button class="btn btn-op" data-action="subtract">−</button>
-
-                <button class="btn" data-num="1">1</button>
-                <button class="btn" data-num="2">2</button>
-                <button class="btn" data-num="3">3</button>
-                <button class="btn btn-op" data-action="add">+</button>
-
-                <button class="btn btn-zero" data-num="0">0</button>
-                <button class="btn" data-num=".">.</button>
-                <button class="btn btn-equals" data-action="equals">=</button>
+            <div class="stat-card stat-revenue">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <div class="stat-label">إيرادات اليوم</div>
+                    <div class="stat-value" id="todayRevenue">0</div>
+                </div>
             </div>
-        </main>
 
-        <footer>
-            <p>صُنعت بواسطة Kiro</p>
-        </footer>
+            <div class="stat-card stat-cost">
+                <div class="stat-icon">💸</div>
+                <div class="stat-info">
+                    <div class="stat-label">تكاليف اليوم</div>
+                    <div class="stat-value" id="todayCost">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card stat-profit">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <div class="stat-label">أرباح اليوم</div>
+                    <div class="stat-value" id="todayProfit">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- فلاتر -->
+        <section class="filters">
+            <input type="text" id="searchInput" placeholder="🔍 ابحث (اسم العميل، المنتج...)">
+            <select id="statusFilter">
+                <option value="all">كل الحالات</option>
+                <option value="pending">قيد الانتظار</option>
+                <option value="completed">مكتملة</option>
+                <option value="cancelled">ملغية</option>
+            </select>
+            <select id="periodFilter">
+                <option value="today">اليوم</option>
+                <option value="week">هذا الأسبوع</option>
+                <option value="month">هذا الشهر</option>
+                <option value="all">الكل</option>
+            </select>
+        </section>
+
+        <!-- جدول الطلبات -->
+        <section class="orders-section">
+            <h2>📋 الطلبات</h2>
+            <div class="table-wrapper">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>العميل</th>
+                            <th>المنتج</th>
+                            <th>الكمية</th>
+                            <th>السعر</th>
+                            <th>التكلفة</th>
+                            <th>الربح</th>
+                            <th>الموظف</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <tr><td colspan="10" class="empty">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- إحصائيات الموظفين -->
+        <section class="employees-section">
+            <h2>👥 أداء الموظفين</h2>
+            <div id="employeesGrid" class="employees-grid"></div>
+        </section>
     </div>
 
-    <script src="script.js"></script>
+    <!-- إعدادات Supabase - إنت تعدلها بعدين -->
+    <script>
+        window.SUPABASE_CONFIG = {
+            url: 'https://YOUR_PROJECT.supabase.co',
+            anonKey: 'YOUR_ANON_KEY_HERE'
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
 </body>
 </html>
